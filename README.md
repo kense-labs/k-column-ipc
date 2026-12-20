@@ -1,6 +1,6 @@
 # k-column-ipc
 
-K0725 · 列批次交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0725 · 列批次交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 列式 IPC 批次二进制解码器，校验魔数(0xA4)、列数、行数、类型码(1=INT/2=BOOL)与精确字节长度，拒绝截断或未知类型。
 
@@ -11,7 +11,7 @@ K0725 · 列批次交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import column_ipc;`：
 
 ```sh
-k add kense-labs/k-column-ipc --version "^0.1.0"
+k add kense-labs/k-column-ipc --version "^0.1.1"
 k lock
 k audit
 ```
