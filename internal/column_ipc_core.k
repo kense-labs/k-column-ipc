@@ -1,4 +1,4 @@
-namespace core;
+namespace column_ipc_core;
 
 import std;
 

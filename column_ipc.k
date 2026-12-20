@@ -1,7 +1,7 @@
 namespace column_ipc;
 
 import std;
-import .internal.core;
+import .internal.column_ipc_core;
 
 struct IpcBatch {
     ok:    bool = false,
@@ -26,7 +26,7 @@ fn decode_batch(buf: const u8[:]) -> IpcBatch {
     let nc = buf[1] as! i64;
     let nr = buf[2] as! i64;
     let dt = buf[3] as! i64;
-    let eb = core::elem_bytes(dt);
+    let eb = column_ipc_core::elem_bytes(dt);
     if nc <= 0 || eb == 0 {
         return IpcBatch { ok: false, rc: 2, .. };
     }
