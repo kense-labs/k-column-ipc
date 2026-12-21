@@ -11,7 +11,7 @@ struct IpcBatch {
     dtype: i64  = 0,
 }
 
-fn ipc_diagnostic(rc: i64) -> const u8[:] {
+inline fn ipc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid IPC header or magic"; }
     if rc == 2 { return "unsupported column dtype"; }
@@ -19,7 +19,7 @@ fn ipc_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Header: [0xA4][ncols][nrows][dtype] + ncols * nrows * elem_bytes
-fn decode_batch(buf: const u8[:]) -> IpcBatch {
+inline fn decode_batch(buf: const u8[:]) -> IpcBatch {
     if buf.len < 4 || buf[0] != 0xA4 {
         return IpcBatch { ok: false, rc: 1, .. };
     }
